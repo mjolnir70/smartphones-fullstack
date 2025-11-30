@@ -1,0 +1,22 @@
+<nav class="header-container">
+  <div class="nav-inner">
+    <div class="logo">SmartphoneMS</div>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li *ngIf="isLoggedIn"><a (click)="navigateAndClose('/phone')">Smartphones</a></li>
+      <li *ngIf="isLoggedIn && isAdmin"><a (click)="navigateAndClose('/manufacturers')">Manufacturers</a></li>
+      <li *ngIf="isLoggedIn && isAdmin"><a (click)="navigateAndClose('/specs')">Specifications</a></li>
+
+      <li *ngIf="!isAdmin"><a (click)="navigateAndClose('/phone')">Smartphones</a></li>
+
+      <li *ngIf="isLoggedIn"><a (click)="logout()">Logout</a></li>
+      <li *ngIf="!isLoggedIn"><a (click)="navigateAndClose('/login')">Login</a></li>
+    </ul>
+  </div>
+</nav>

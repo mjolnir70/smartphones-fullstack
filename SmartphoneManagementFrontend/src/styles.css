@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  /* Use a subtle background color */
+  background-color: #e7e4e4; 
+  
+  /* Create the dot pattern */
+  background-image: radial-gradient(#333 1.3px, transparent 1.3px);
+  background-size: 100px 100px; 
+  
+  /* Ensure the body takes up at least the full viewport height */
+  min-height: 100vh;
+  margin: 0; /* Important: remove default browser margin */
+}
+
+a:hover{
+  cursor: pointer;
+}

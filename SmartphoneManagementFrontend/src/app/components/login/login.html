@@ -1,0 +1,82 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h3>Login</h3>
+    </div>
+
+    <div class="login-body">
+
+      <!-- Success Alert -->
+      <div class="alert alert-success" *ngIf="successMessage">
+        ✔ {{ successMessage }}
+      </div>
+
+      <!-- Error Alert -->
+      <div class="alert alert-error" *ngIf="errorMessage">
+        ⚠ {{ errorMessage }}
+      </div>
+
+      <!-- Login Form -->
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+        
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            #email="ngModel"
+            required
+            email
+            placeholder="Enter your email"
+            [class.invalid]="email.invalid && (email.dirty || email.touched)"
+            [class.valid]="email.valid && (email.dirty || email.touched)"
+          />
+
+          <div class="validation-message" *ngIf="email.invalid && (email.dirty || email.touched)">
+            <div *ngIf="email.errors?.['required']">Email is required.</div>
+            <div *ngIf="email.errors?.['email']">Enter a valid email.</div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="loginData.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Enter your password"
+            [class.invalid]="password.invalid && (password.dirty || password.touched)"
+            [class.valid]="password.valid && (password.dirty || password.touched)"
+          />
+
+          <div class="validation-message" *ngIf="password.invalid && (password.dirty || password.touched)">
+            <div *ngIf="password.errors?.['required']">Password is required.</div>
+            <div *ngIf="password.errors?.['minlength']">Min 6 characters.</div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button type="submit" [disabled]="loginForm.invalid || isLoading">
+            <span *ngIf="isLoading">⏳ Logging in...</span>
+            <span *ngIf="!isLoading">➡ Login</span>
+          </button>
+
+          <button type="button" class="btn-secondary" (click)="onReset(loginForm)" [disabled]="isLoading">
+            🔄 Reset
+          </button>
+        </div>
+      </form>
+
+      <div class="signup-text">
+        <small>Don't have an account? <a href="#">Sign up here</a></small>
+      </div>
+    </div>
+  </div>
+</div>

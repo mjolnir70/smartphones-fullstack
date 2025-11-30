@@ -1,0 +1,14 @@
+<div class="phone-page-container">
+    <h1 class="title">Smartphones</h1>
+
+    <div class="grid">
+        <div class="phone-card" *ngFor="let phone of phones">
+            <img [src]="phone.image" alt="Phone Image" class="phone-img" />
+
+            <div class="info">
+                <h2>{{ phone.name }}</h2>
+                <p class="price">₹ {{ phone.price }}</p>
+            </div>
+        </div>
+    </div>
+</div>
